@@ -51,19 +51,19 @@ class LoginRequest extends FormRequest
      */
     public function authenticate()
     {
-        // $this->ensureIsNotRateLimited();
+        $this->ensureIsNotRateLimited();
 
         $credentials = $this->only('email', 'password');
 
         if ( ! Auth::attempt($credentials, $this->boolean('remember'))) {
-            // RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed'),
             ]);
         }
 
-        //RateLimiter::clear($this->throttleKey());
+        RateLimiter::clear($this->throttleKey());
     }
     
     /**
