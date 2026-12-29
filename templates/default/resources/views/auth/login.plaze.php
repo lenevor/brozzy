@@ -10,17 +10,24 @@
                     <div class="card">
                         <h3 class="card-header text-center">Login</h3>
                         <div class="card-body">
-                            <form method="POST" action="{{ route('login') }}">
+                            <form action="{{ route('login') }}" method="POST">
                                 <@csrf
                                 <div class="form-group mb-3">
-                                    <input type="text" id="email" class="form-control" name="email" value="{{ old('email') }}">
+                                    <input id="email" class="form-control"
+                                            type="email"
+                                            name="email"
+                                            value="{{ old('email') }}"
+                                            required
+                                            autofocus
+                                            autocomplete="username">
+
                                     <@error('email')
                                     <span class="text-danger">{{ $message }}</span>
                                     <@enderror
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    <input type="password" id="password" class="form-control" name="password" value="{{ old('password') }}">
+                                    <input type="password" id="password" class="form-control" name="password" value="{{ old('password') }}" required autocomplete="current-password">
                                     <@error('password')
                                     <span class="text-danger">{{ $message }}</span>
                                     <@enderror
